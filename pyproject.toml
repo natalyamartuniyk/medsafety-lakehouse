@@ -1,0 +1,22 @@
+[project]
+name = "medsafety"
+version = "0.1.0"
+description = "Medsafety Lakehouse: shared Python code for the Synthea and openFDA pipelines"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "pytest-cov",
+    "pyspark>=4.2.1,<4.3",
+    "ruff",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 120
+builtins = ["spark"]
