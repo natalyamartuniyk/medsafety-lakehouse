@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Local environment and secrets
+.env
+.env.*
+
+# Local source data
+data/raw/
+
+# Databricks
+.databricks/
+scratch/
+
+# Terraform
+infra/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+
+# Editors and OS
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
