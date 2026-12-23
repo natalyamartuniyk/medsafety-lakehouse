@@ -1,0 +1,25 @@
+resources:
+  schemas:
+    bronze:
+      catalog_name: ${var.catalog}
+      name: bronze
+      comment: Raw data as ingested (Synthea FHIR resources, openFDA records), append-only
+    silver:
+      catalog_name: ${var.catalog}
+      name: silver
+      comment: Cleaned and validated data, one table per entity
+    quality:
+      catalog_name: ${var.catalog}
+      name: quality
+      comment: Rejected rows and data quality metrics
+    gold:
+      catalog_name: ${var.catalog}
+      name: gold
+      comment: Star schema for the dashboards
+
+  volumes:
+    landing:
+      catalog_name: ${var.catalog}
+      schema_name: ${resources.schemas.bronze.name}
+      name: landing
+      comment: Source files as received (Synthea FHIR bundles, openFDA JSON), one folder per load
