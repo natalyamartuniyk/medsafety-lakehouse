@@ -1,0 +1,83 @@
+Table silver.drug_labels {
+  label_id string [pk, not null]
+  set_id string
+  version string
+  effective_date date
+  brand_name "array<string>"
+  generic_name "array<string>"
+  indications_and_usage "array<string>"
+  contraindications "array<string>"
+  adverse_reactions "array<string>"
+  warnings "array<string>"
+  boxed_warning "array<string>"
+}
+
+Table silver.drug_label_rxcui {
+  label_id string [not null]
+  rxcui string [not null]
+
+  indexes {
+    (label_id, rxcui) [pk]
+  }
+}
+
+Table silver.adverse_event_reports {
+  report_id string [pk, not null]
+  report_version string
+  fda_received_date date
+  receivedateformat string
+  serious string
+  seriousness_death string
+  seriousness_hospitalization string
+  seriousness_life_threatening string
+  seriousness_disabling string
+  seriousness_other string
+}
+
+Table silver.adverse_event_drugs {
+  report_id string [not null]
+  report_version string
+  drug_sequence int [not null]
+  drug_characterization string
+  medicinal_product string
+  active_substance string
+  brand_name "array<string>"
+  generic_name "array<string>"
+
+  indexes {
+    (report_id, drug_sequence) [pk]
+  }
+}
+
+Table silver.adverse_event_reactions {
+  report_id string [not null]
+  report_version string
+  reaction_sequence int [not null]
+  reaction_term string
+  meddra_version string
+  reaction_outcome string
+
+  indexes {
+    (report_id, reaction_sequence) [pk]
+  }
+}
+
+Table silver.adverse_event_drug_rxcui {
+  report_id string [not null]
+  drug_sequence int [not null]
+  rxcui string [not null]
+
+  indexes {
+    (report_id, drug_sequence, rxcui) [pk]
+  }
+}
+
+// Relationships
+
+Ref: silver.drug_labels.label_id < silver.drug_label_rxcui.label_id
+
+Ref: silver.adverse_event_reports.report_id < silver.adverse_event_drugs.report_id
+
+Ref: silver.adverse_event_reports.report_id < silver.adverse_event_reactions.report_id
+
+Ref: silver.adverse_event_drugs.(report_id, drug_sequence) < silver.adverse_event_drug_rxcui.(report_id, drug_sequence)
