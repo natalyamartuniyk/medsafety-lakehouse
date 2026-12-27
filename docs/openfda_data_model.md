@@ -12,7 +12,7 @@ Preliminary Silver-layer design based on API samples of 100 records from each so
 
 1. Measure Synthea medication coverage in Drug Labeling.
 2. Retrieve indications, contraindications and warnings.
-3. Identify frequently co-reported reactions for Synthea medications.
+3. Identify the most frequently reported reactions in FAERS.
 4. Analyze adverse event report trends.
 5. Calculate the proportion of serious reports by medication.
 
@@ -97,7 +97,8 @@ Source: `patient.reaction[]`, except report identifiers.
 | report_version | STRING | safetyreportversion |
 | reaction_sequence (PK) | INT | Array position |
 | reaction_term | STRING | reactionmeddrapt |
-| meddra_version | STRING | reactionmeddraversionpt |
+| meddra_version | STRING | reactionmeddraversionpt 
+|
 | reaction_outcome | STRING | reactionoutcome |
 
 FK: report_id → adverse_event_reports.

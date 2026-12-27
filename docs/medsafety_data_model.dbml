@@ -179,5 +179,5 @@ TableGroup Drug_Adverse_Events {
   silver.adverse_event_reports
   silver.adverse_event_drugs
   silver.adverse_event_reactions
+  silver.adverse_event_drug_rxcui
 }
-
