@@ -20,6 +20,18 @@ Preliminary Silver-layer design based on API samples of 100 records from each so
 
 JSON paths are relative to an individual API record (`results[]`). All keys are candidates pending validation.
 
+### Common technical metadata
+
+The following fields are added to all six Silver tables during ingestion into Silver:
+
+| Column | Type | Source |
+|---|---|---|
+| loaded_at | TIMESTAMP | Generated load timestamp (UTC) |
+| source_file | STRING | Original source file path |
+
+Both fields are non-nullable and support data quality,
+freshness monitoring, and data lineage.
+
 ### drug_labels
 
 Grain: one label document/version.
@@ -65,6 +77,7 @@ Grain: one current report.
 | seriousness_life_threatening | STRING | seriousnesslifethreatening |
 | seriousness_disabling | STRING | seriousnessdisabling |
 | seriousness_other | STRING | seriousnessother |
+| seriousness_congenital_anomaly | STRING | seriousnesscongenitalanomali |
 
 ### adverse_event_drugs
 
@@ -97,8 +110,7 @@ Source: `patient.reaction[]`, except report identifiers.
 | report_version | STRING | safetyreportversion |
 | reaction_sequence (PK) | INT | Array position |
 | reaction_term | STRING | reactionmeddrapt |
-| meddra_version | STRING | reactionmeddraversionpt 
-|
+| meddra_version | STRING | reactionmeddraversionpt |
 | reaction_outcome | STRING | reactionoutcome |
 
 FK: report_id → adverse_event_reports.

@@ -10,11 +10,15 @@ Table silver.drug_labels {
   adverse_reactions "array<string>"
   warnings "array<string>"
   boxed_warning "array<string>"
+  loaded_at timestamp [not null]
+  source_file string [not null]
 }
 
 Table silver.drug_label_rxcui {
   label_id string [not null]
   rxcui string [not null]
+  loaded_at timestamp [not null]
+  source_file string [not null]
 
   indexes {
     (label_id, rxcui) [pk]
@@ -32,6 +36,9 @@ Table silver.adverse_event_reports {
   seriousness_life_threatening string
   seriousness_disabling string
   seriousness_other string
+  seriousness_congenital_anomaly string
+  loaded_at timestamp [not null]
+  source_file string [not null]
 }
 
 Table silver.adverse_event_drugs {
@@ -43,6 +50,8 @@ Table silver.adverse_event_drugs {
   active_substance string
   brand_name "array<string>"
   generic_name "array<string>"
+  loaded_at timestamp [not null]
+  source_file string [not null]
 
   indexes {
     (report_id, drug_sequence) [pk]
@@ -56,6 +65,8 @@ Table silver.adverse_event_reactions {
   reaction_term string
   meddra_version string
   reaction_outcome string
+  loaded_at timestamp [not null]
+  source_file string [not null]
 
   indexes {
     (report_id, reaction_sequence) [pk]
@@ -66,6 +77,8 @@ Table silver.adverse_event_drug_rxcui {
   report_id string [not null]
   drug_sequence int [not null]
   rxcui string [not null]
+  loaded_at timestamp [not null]
+  source_file string [not null]
 
   indexes {
     (report_id, drug_sequence, rxcui) [pk]
@@ -89,6 +102,9 @@ Table silver.patients {
   patient_id string [pk, not null]
   birth_date date
   gender string
+  death_date date
+  loaded_at timestamp [not null]
+  source_file string [not null]
 }
 
 Table silver.encounters {
@@ -97,6 +113,8 @@ Table silver.encounters {
   start_date timestamp
   end_date timestamp
   encounter_type string
+  loaded_at timestamp [not null]
+  source_file string [not null]
 }
 
 Table silver.conditions {
@@ -108,6 +126,8 @@ Table silver.conditions {
   condition_name string
   onset_date timestamp
   abatement_date timestamp
+  loaded_at timestamp [not null]
+  source_file string [not null]
 }
 
 Table silver.medications {
@@ -120,6 +140,8 @@ Table silver.medications {
   start_date timestamp
   end_date timestamp
   reason_codes "array<string>"
+  loaded_at timestamp [not null]
+  source_file string [not null]
 
   Note: 'Prescription dates, diagnosis links and RxNorm extraction require source validation.'
 }
@@ -136,6 +158,8 @@ Table silver.observations {
   value_numeric double
   value_text string
   unit string
+  loaded_at timestamp [not null]
+  source_file string [not null]
 
   indexes {
     (observation_id, measurement_sequence) [pk]
@@ -181,3 +205,4 @@ TableGroup Drug_Adverse_Events {
   silver.adverse_event_reactions
   silver.adverse_event_drug_rxcui
 }
+

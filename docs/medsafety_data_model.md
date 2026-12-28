@@ -25,7 +25,7 @@ The ER diagram groups six openFDA tables and five proposed Synthea tables:
 
 | Table | Purpose |
 |---|---|
-| `silver.patients` | Synthetic patient demographics and identifier. |
+| `silver.patients` | Synthetic patient identifier, demographics, and death date (if available). |
 | `silver.encounters` | Patient encounters, dates, and type. |
 | `silver.conditions` | Patient conditions, codes, names, and onset/abatement dates. |
 | `silver.medications` | Patient medication records, RxCUI, dates, and proposed reason codes. |
@@ -36,6 +36,18 @@ The ER diagram groups six openFDA tables and five proposed Synthea tables:
 | `silver.adverse_event_drugs` | Drug entries reported within each adverse-event report. |
 | `silver.adverse_event_reactions` | Reaction entries reported within each adverse-event report. |
 | `silver.adverse_event_drug_rxcui` | RxCUI mappings for reported drug entries. |
+
+## Technical metadata
+
+All Silver tables include:
+
+| Column | Type | Purpose |
+|---|---|---|
+| `loaded_at` | TIMESTAMP | Timestamp of the record load into Silver (UTC). |
+| `source_file` | STRING | Path to the original source file. |
+
+These fields support data quality, freshness monitoring,
+and data lineage.
 
 ## Cross-source integration
 

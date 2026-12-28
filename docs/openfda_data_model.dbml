@@ -10,11 +10,15 @@ Table silver.drug_labels {
   adverse_reactions "array<string>"
   warnings "array<string>"
   boxed_warning "array<string>"
+  loaded_at timestamp [not null]
+  source_file string [not null]
 }
 
 Table silver.drug_label_rxcui {
   label_id string [not null]
   rxcui string [not null]
+  loaded_at timestamp [not null]
+  source_file string [not null]
 
   indexes {
     (label_id, rxcui) [pk]
@@ -32,6 +36,9 @@ Table silver.adverse_event_reports {
   seriousness_life_threatening string
   seriousness_disabling string
   seriousness_other string
+  seriousness_congenital_anomaly string
+  loaded_at timestamp [not null]
+  source_file string [not null]
 }
 
 Table silver.adverse_event_drugs {
@@ -43,6 +50,8 @@ Table silver.adverse_event_drugs {
   active_substance string
   brand_name "array<string>"
   generic_name "array<string>"
+  loaded_at timestamp [not null]
+  source_file string [not null]
 
   indexes {
     (report_id, drug_sequence) [pk]
@@ -56,6 +65,8 @@ Table silver.adverse_event_reactions {
   reaction_term string
   meddra_version string
   reaction_outcome string
+  loaded_at timestamp [not null]
+  source_file string [not null]
 
   indexes {
     (report_id, reaction_sequence) [pk]
@@ -66,6 +77,8 @@ Table silver.adverse_event_drug_rxcui {
   report_id string [not null]
   drug_sequence int [not null]
   rxcui string [not null]
+  loaded_at timestamp [not null]
+  source_file string [not null]
 
   indexes {
     (report_id, drug_sequence, rxcui) [pk]
