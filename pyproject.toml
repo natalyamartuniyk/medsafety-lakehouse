@@ -3,7 +3,9 @@ name = "medsafety"
 version = "0.1.0"
 description = "Medsafety Lakehouse: shared Python code for the Synthea and openFDA pipelines"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "databricks-labs-dqx>=0.17.2",
+]
 
 [dependency-groups]
 dev = [
@@ -11,6 +13,7 @@ dev = [
     "pytest-cov",
     "pyspark>=4.2.1,<4.3",
     "ruff",
+    "pandas<3",
 ]
 
 [build-system]
