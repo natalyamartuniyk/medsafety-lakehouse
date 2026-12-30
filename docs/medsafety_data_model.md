@@ -28,7 +28,7 @@ The ER diagram groups six openFDA tables and five proposed Synthea tables:
 | `silver.patients` | Synthetic patient identifier, demographics, and death date (if available). |
 | `silver.encounters` | Patient encounters, dates, and type. |
 | `silver.conditions` | Patient conditions, codes, names, and onset/abatement dates. |
-| `silver.medications` | Patient medication records, RxCUI, dates, and proposed reason codes. |
+| `silver.medications` | Medication prescriptions, RxCUI, prescription date, status, and reason codes. |
 | `silver.observations` | Optional measurements and observation values linked to patients/encounters. |
 | `silver.drug_labels` | openFDA label documents, names, dates, and selected label sections. |
 | `silver.drug_label_rxcui` | Label-to-RxCUI mappings. |

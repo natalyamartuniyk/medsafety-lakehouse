@@ -137,13 +137,12 @@ Table silver.medications {
   rxcui string
   medication_name string
   prescribed_date timestamp
-  start_date timestamp
-  end_date timestamp
+  status string [not null]
   reason_codes "array<string>"
   loaded_at timestamp [not null]
   source_file string [not null]
 
-  Note: 'Prescription dates, diagnosis links and RxNorm extraction require source validation.'
+  Note: 'Prescribed date is derived from authoredOn. Active prescriptions are identified using status.'
 }
 
 Table silver.observations {

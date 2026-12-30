@@ -47,7 +47,7 @@ Grain: one label document/version.
 | indications_and_usage | ARRAY&lt;STRING&gt; | indications_and_usage |
 | contraindications | ARRAY&lt;STRING&gt; | contraindications |
 | adverse_reactions | ARRAY&lt;STRING&gt; | adverse_reactions |
-| warnings | ARRAY&lt;STRING&gt; | warnings |
+| warnings | ARRAY&lt;STRING&gt; | warnings, warnings_and_cautions |
 | boxed_warning | ARRAY&lt;STRING&gt; | boxed_warning |
 
 ### drug_label_rxcui
@@ -138,6 +138,9 @@ Composite FK: (report_id, drug_sequence) → adverse_event_drugs.
 - Retain label sections and harmonized names as arrays.
 - Join with Synthea using verified RxNorm codes. Measure coverage using distinct codes.
 - Count distinct reports per medication to avoid double counting.
+- Combine warnings and warnings_and_cautions into a
+  single warnings array, removing duplicate entries
+  and preserving missing values.
 
 **Exploration findings:** RxCUI was available in 25/100 label records and 205/265 event-drug entries. One report had a missing version. Sample label and report IDs were unique.
 
