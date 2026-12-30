@@ -1,0 +1,207 @@
+Table silver.drug_labels {
+  label_id string [pk, not null]
+  set_id string
+  version string
+  effective_date date
+  brand_name "array<string>"
+  generic_name "array<string>"
+  indications_and_usage "array<string>"
+  contraindications "array<string>"
+  adverse_reactions "array<string>"
+  warnings "array<string>"
+  boxed_warning "array<string>"
+  loaded_at timestamp [not null]
+  source_file string [not null]
+}
+
+Table silver.drug_label_rxcui {
+  label_id string [not null]
+  rxcui string [not null]
+  loaded_at timestamp [not null]
+  source_file string [not null]
+
+  indexes {
+    (label_id, rxcui) [pk]
+  }
+}
+
+Table silver.adverse_event_reports {
+  report_id string [pk, not null]
+  report_version string
+  fda_received_date date
+  receivedateformat string
+  serious string
+  seriousness_death string
+  seriousness_hospitalization string
+  seriousness_life_threatening string
+  seriousness_disabling string
+  seriousness_other string
+  seriousness_congenital_anomaly string
+  loaded_at timestamp [not null]
+  source_file string [not null]
+}
+
+Table silver.adverse_event_drugs {
+  report_id string [not null]
+  report_version string
+  drug_sequence int [not null]
+  drug_characterization string
+  medicinal_product string
+  active_substance string
+  brand_name "array<string>"
+  generic_name "array<string>"
+  loaded_at timestamp [not null]
+  source_file string [not null]
+
+  indexes {
+    (report_id, drug_sequence) [pk]
+  }
+}
+
+Table silver.adverse_event_reactions {
+  report_id string [not null]
+  report_version string
+  reaction_sequence int [not null]
+  reaction_term string
+  meddra_version string
+  reaction_outcome string
+  loaded_at timestamp [not null]
+  source_file string [not null]
+
+  indexes {
+    (report_id, reaction_sequence) [pk]
+  }
+}
+
+Table silver.adverse_event_drug_rxcui {
+  report_id string [not null]
+  drug_sequence int [not null]
+  rxcui string [not null]
+  loaded_at timestamp [not null]
+  source_file string [not null]
+
+  indexes {
+    (report_id, drug_sequence, rxcui) [pk]
+  }
+}
+
+// Relationships
+
+Ref: silver.drug_labels.label_id < silver.drug_label_rxcui.label_id
+
+Ref: silver.adverse_event_reports.report_id < silver.adverse_event_drugs.report_id
+
+Ref: silver.adverse_event_reports.report_id < silver.adverse_event_reactions.report_id
+
+Ref: silver.adverse_event_drugs.(report_id, drug_sequence) < silver.adverse_event_drug_rxcui.(report_id, drug_sequence)
+
+// Synthea Silver Model - Proposed
+// Pending review and validation against source data
+
+Table silver.patients {
+  patient_id string [pk, not null]
+  birth_date date
+  gender string
+  death_date date
+  loaded_at timestamp [not null]
+  source_file string [not null]
+}
+
+Table silver.encounters {
+  encounter_id string [pk, not null]
+  patient_id string [not null]
+  start_date timestamp
+  end_date timestamp
+  encounter_type string
+  loaded_at timestamp [not null]
+  source_file string [not null]
+}
+
+Table silver.conditions {
+  condition_id string [pk, not null]
+  patient_id string [not null]
+  encounter_id string
+  condition_code string
+  code_system string
+  condition_name string
+  onset_date timestamp
+  abatement_date timestamp
+  loaded_at timestamp [not null]
+  source_file string [not null]
+}
+
+Table silver.medications {
+  medication_id string [pk, not null]
+  patient_id string [not null]
+  encounter_id string
+  rxcui string
+  medication_name string
+  prescribed_date timestamp
+  status string [not null]
+  reason_codes "array<string>"
+  loaded_at timestamp [not null]
+  source_file string [not null]
+
+  Note: 'Prescribed date is derived from authoredOn. Active prescriptions are identified using status.'
+}
+
+Table silver.observations {
+  observation_id string [not null]
+  measurement_sequence int [not null]
+  patient_id string [not null]
+  encounter_id string
+  observation_code string
+  code_system string
+  observation_name string
+  observation_date timestamp
+  value_numeric double
+  value_text string
+  unit string
+  loaded_at timestamp [not null]
+  source_file string [not null]
+
+  indexes {
+    (observation_id, measurement_sequence) [pk]
+  }
+
+  Note: 'Optional table. One row per individual measurement, including FHIR observation components.'
+}
+
+// Synthea relationships
+
+Ref: silver.patients.patient_id < silver.encounters.patient_id
+
+Ref: silver.patients.patient_id < silver.conditions.patient_id
+
+Ref: silver.patients.patient_id < silver.medications.patient_id
+
+Ref: silver.patients.patient_id < silver.observations.patient_id
+
+Ref: silver.encounters.encounter_id < silver.conditions.encounter_id
+
+Ref: silver.encounters.encounter_id < silver.medications.encounter_id
+
+Ref: silver.encounters.encounter_id < silver.observations.encounter_id
+
+// Logical groups
+
+TableGroup Synthea_Proposed {
+  silver.patients
+  silver.encounters
+  silver.conditions
+  silver.medications
+  silver.observations
+}
+
+TableGroup Drug_Labeling {
+  silver.drug_labels
+  silver.drug_label_rxcui
+}
+
+TableGroup Drug_Adverse_Events {
+  silver.adverse_event_reports
+  silver.adverse_event_drugs
+  silver.adverse_event_reactions
+  silver.adverse_event_drug_rxcui
+}
+
